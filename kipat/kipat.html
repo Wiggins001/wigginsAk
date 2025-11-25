@@ -1,0 +1,823 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KIPAT Citycare Services - Professional Home Services</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            overflow-x: hidden;
+            background-color: #f8f9fa;
+        }
+
+        /* Header & Navigation */
+        .header {
+            background:#1e8823ff;
+            color: white;
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #ffffff;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            transition: color 0.3s;
+            font-weight: 500;
+        }
+
+        .nav-links a:hover {
+            color: #3498db;
+        }
+
+        .phone-link {
+            background: #e74c3c;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            transition: background 0.3s;
+        }
+
+        .phone-link:hover {
+            background: #c0392b;
+        }
+
+        /* Sliding Background Hero Section */
+        .sliding-bg-container {
+            position: relative;
+            width: 100%;
+            height: 80vh;
+            overflow: hidden;
+            margin-top: 60px;
+        }
+
+        .sliding-bg {
+            display: flex;
+            width: 500%;
+            height: 100%;
+            animation: slide 30s infinite;
+        }
+
+        .bg-slide {
+            width: 20%;
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .slide-1 {
+            background-image: url('https://images.unsplash.com/photo-1581578731548-c64695cc6952?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1350&q=80');
+        }
+
+        .slide-2 {
+            background-image: url('https://images.unsplash.com/photo-1584622650111-993a426fbf0a?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1350&q=80');
+        }
+
+        .slide-3 {
+            background-image: url('https://images.unsplash.com/photo-1556228453-efd6c1ff04f6?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1350&q=80');
+        }
+
+        .slide-4 {
+            background-image: url('https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1350&q=80');
+        }
+
+        .slide-5 {
+            background-image: url('https://images.unsplash.com/photo-1513694203232-719a280e022f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1350&q=80');
+        }
+
+        @keyframes slide {
+            0% { transform: translateX(0); }
+            15% { transform: translateX(0); }
+            20% { transform: translateX(-20%); }
+            35% { transform: translateX(-20%); }
+            40% { transform: translateX(-40%); }
+            55% { transform: translateX(-40%); }
+            60% { transform: translateX(-60%); }
+            75% { transform: translateX(-60%); }
+            80% { transform: translateX(-80%); }
+            95% { transform: translateX(-80%); }
+            100% { transform: translateX(0); }
+        }
+
+        .overlay-text {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+            color: white;
+            z-index: 10;
+            text-shadow: 2px 2px 8px rgba(0, 0.9, 0.9, 0.9);
+            width: 90%;
+            max-width: 800px;
+        }
+
+        .overlay-text h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+
+        .overlay-text p {
+            font-size: 1.5rem;
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+
+        .hero-btn {
+            background: #e74c3c;
+            color: white;
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 5px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.3s ease;
+            text-shadow: none;
+        }
+
+        .hero-btn:hover {
+            background: #c0392b;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Services Section */
+        .services {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 4rem 2rem;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: #3498db;
+            border-radius: 2px;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 4rem;
+        }
+
+        .service-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        }
+
+        .service-icon {
+            background: linear-gradient(135deg, #3498db 0%, #2c3e50 100%);
+            color: white;
+            font-size: 2.5rem;
+            padding: 2rem;
+            text-align: center;
+            height: 120px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .service-content {
+            padding: 1.5rem;
+        }
+
+        .service-content h3 {
+            font-size: 1.4rem;
+            margin-bottom: 1rem;
+            color: #2c3e50;
+        }
+
+        .service-content p {
+            color: #666;
+            margin-bottom: 1.5rem;
+            line-height: 1.6;
+        }
+
+        .book-btn {
+            background: #e74c3c;
+            color: white;
+            padding: 0.8rem 1.5rem;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1rem;
+            width: 100%;
+            transition: background 0.3s;
+            font-weight: 600;
+        }
+
+        .book-btn:hover {
+            background: #c0392b;
+        }
+
+        /* Blue Section - Company Info */
+        .blue-section {
+            background: linear-gradient(135deg, #ffffff 0%,#31c704 100%);
+            color: rgb(14, 13, 13);
+            padding: 80px 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+
+        .blue-section h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.3);
+        }
+
+        .blue-section p {
+            font-size: 1.2rem;
+            max-width: 800px;
+            line-height: 1.6;
+            margin-bottom: 30px;
+        }
+
+        .features {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 30px;
+            max-width: 1200px;
+        }
+
+        .feature {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 25px;
+            border-radius: 10px;
+            width: 250px;
+            backdrop-filter: blur(5px);
+            transition: transform 0.3s, background 0.3s;
+        }
+
+        .feature:hover {
+            transform: translateY(-5px);
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        .feature i {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            display: block;
+            color: #3498db;
+        }
+
+        .feature h3 {
+            font-size: 1.4rem;
+            margin-bottom: 10px;
+        }
+
+        /* Contact Section */
+        .contact {
+            background: #1e8823ff;
+            color: white;
+            padding: 4rem 2rem;
+        }
+
+        .contact-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 3rem;
+        }
+
+        .contact-form {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            color: #333;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .contact-form h3 {
+            margin-bottom: 1.5rem;
+            color: #2c3e50;
+            font-size: 1.5rem;
+        }
+
+        .form-group {
+            margin-bottom: 1rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: bold;
+            color: #555;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.8rem;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #3498db;
+            box-shadow: 0 0 5px rgba(52, 152, 219, 0.3);
+        }
+
+        .form-group textarea {
+            height: 120px;
+            resize: vertical;
+        }
+
+        .submit-btn {
+            background: #e74c3c;
+            color: white;
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1.1rem;
+            width: 100%;
+            transition: background 0.3s;
+            font-weight: 600;
+        }
+
+        .submit-btn:hover {
+            background: #c0392b;
+        }
+
+        .contact-info {
+            padding: 1rem 0;
+        }
+
+        .contact-info h3 {
+            margin-bottom: 1.5rem;
+            font-size: 1.5rem;
+        }
+
+        .contact-details {
+            margin-bottom: 2rem;
+        }
+
+        .contact-item {
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .contact-item i {
+            color: #3498db;
+            font-size: 1.2rem;
+            width: 20px;
+        }
+
+        .hours {
+            margin-top: 2rem;
+        }
+
+        /* Footer */
+        .footer {
+            background: #31c704;
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 4rem;
+        }
+
+        /* Mobile Navigation */
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                flex-direction: column;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: rgba(44, 62, 80, 0.98);
+                padding: 1rem;
+                backdrop-filter: blur(10px);
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .sliding-bg-container {
+                height: 60vh;
+            }
+
+            .overlay-text h1 {
+                font-size: 2.5rem;
+            }
+
+            .overlay-text p {
+                font-size: 1.2rem;
+            }
+
+            .blue-section h2 {
+                font-size: 2rem;
+            }
+
+            .features {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .sliding-bg-container {
+                height: 50vh;
+            }
+
+            .overlay-text h1 {
+                font-size: 2rem;
+            }
+
+            .overlay-text p {
+                font-size: 1rem;
+            }
+
+            .blue-section h2 {
+                font-size: 1.8rem;
+            }
+
+            .blue-section p {
+                font-size: 1rem;
+            }
+
+            .service-card {
+                margin: 0 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header & Navigation -->
+    <header class="header">
+        <nav class="nav-container">
+            <div class="logo">KIPAT Citycare Services</div>
+            <button class="mobile-menu-btn">
+                <i class="fas fa-bars"></i>
+            </button>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#quote">Get a Quote</a></li>
+                <li><a href="tel:07081967633" class="phone-link">Call  07038921251</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Sliding Background Hero Section -->
+    <div class="sliding-bg-container" id="home">
+        <div class="sliding-bg">
+            <div class="bg-slide slide-1"></div>
+            <div class="bg-slide slide-2"></div>
+            <div class="bg-slide slide-3"></div>
+            <div class="bg-slide slide-4"></div>
+            <div class="bg-slide slide-5"></div>
+        </div>
+        <div class="overlay-text">
+            <h1>KIPAT Citycare Services</h1>
+
+
+            <h2>Exceptional cleaning, decoration, fumigation, and staffing solutions for your comfort and peace of mind</h2>
+            <a href="#quote" class="hero-btn">Get Free Quote</a>
+        </div>
+    </div>
+
+         <!-- Services Section -->
+         <section class="services" id="services">
+         <h2 class="section-title">Our Services</h2>
+         <div class="services-grid">
+
+            <!-- Cleaning Service -->
+            <div class="service-card">
+                <div class="service-icon">
+                   <img src="bbb.png" width="100px">
+
+                </div>
+                <div class="service-content">
+                    <h3>Cleaning Services</h3>
+                    <p>Professional residential and commercial cleaning for healthy, hygienic spaces. We provide top-notch cleaning for pest-free environments.</p>
+                    <button class="book-btn" onclick="selectService('cleaning')">Book Now</button>
+                </div>
+            </div>
+
+            <!-- Interior Decorations -->
+            <div class="service-card">
+                <div class="service-icon">
+                 <img src="fff.jpg" width="100px">
+                </div>
+                <div class="service-content">
+                    <h3>Interior Decorations</h3>
+                    <p>Transform your interior into beautiful, functional environments with our expert decoration services.</p>
+                    <button class="book-btn" onclick="selectService('decoration')">Book Now</button>
+                </div>
+            </div>
+
+            <!-- Fumigation -->
+            <div class="service-card">
+                <div class="service-icon">
+                     <img src="aaa.png" width="100px">
+                </div>
+                <div class="service-content">
+                    <h3>Fumigation Services</h3>
+                    <p>Safe and effective pest control solutions for residential and commercial spaces. Pest-free guaranteed.</p>
+                    <button class="book-btn" onclick="selectService('fumigation')">Book Now</button>
+                </div>
+            </div>
+
+            <!-- Domestic Staff -->
+            <div class="service-card">
+                <div class="service-icon">
+                     <img src="eee.jpg" width="100px">
+                </div>
+                <div class="service-content">
+                    <h3>Domestic Staff</h3>
+                    <p>Trained and trustworthy domestic staff providing efficient support for homes and businesses.</p>
+                    <button class="book-btn" onclick="selectService('staff')">Book Now</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Blue Section - Company Info -->
+    <section class="blue-section" id="about">
+        <h2>Why Choose KIPAT Citycare?</h2>
+        <p>We are committed to delivering top-quality services that transform spaces and ensure comfort, health, and happiness for our clients.</p>
+        
+        <div class="features">
+            <div class="feature">
+                <i class="fas fa-shield-alt"></i>
+                <h3>Trust & Reliability</h3>
+                <p>Building sustainable relationships through dedicated services and customer satisfaction.</p>
+            </div>
+            <div class="feature">
+                <i class="fas fa-award"></i>
+                <h3>Quality Service</h3>
+                <p>Providing exceptional, top-notch home and facility management solutions.</p>
+            </div>
+            <div class="feature">
+                <i class="fas fa-users"></i>
+                <h3>Trained Staff</h3>
+                <p>Professional, trustworthy domestic staff who provide efficient support.</p>
+            </div>
+            <div class="feature">
+                <i class="fas fa-leaf"></i>
+                <h3>Eco-Friendly</h3>
+                <p>Using safe, environmentally friendly products and methods.</p>
+            </div>
+        </div>
+    </section>
+
+      <!-- Contact & Quote Section -->
+     <section class="contact" id="quote">
+        <div class="contact-container">
+            <!-- Contact Form -->
+            <div class="contact-form">
+                <h3>Request a Quote</h3>
+                <p>Please take a moment to fill out the form.</p>
+                <form id="quoteForm">
+                    <div class="form-group">
+                        <label for="firstName">First Name</label>
+                        <input type="text" id="firstName" name="firstName" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="lastName">Last Name</label>
+                        <input type="text" id="lastName" name="lastName" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+                      <div class="form-group">
+                        <label for="Contact">Phone Number</label>
+                        <input type="Contact" id="Contact" name="Contact" required>
+                    </div>
+                      <div class="form-group">
+                        <label for="address">Residential Address</label>
+                        <input type="address" id="address" name="address" required>
+                    </div>
+                      <div class="form-group">
+                        <label for="location">Job Location</label>
+                        <input type="location" id="location" name="location" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="service">Services Needed</label>
+                        <select id="service" name="service" required>
+                            <option value="">Select a Service</option>
+                            <option value="cleaning">Cleaning Services</option>
+                            <option value="decoration">Interior Decorations</option>
+                            <option value="fumigation">Fumigation Services</option>
+                            <option value="staff">Domestic Staff</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Leave us a message...</label>
+                        <textarea id="message" name="message" required></textarea>
+                    </div>
+                    <button type="submit" class="submit-btn">Submit</button>
+                </form>
+            </div>
+
+            <!-- Contact Information -->
+            <div class="contact-info">
+                <h3>Where to Find Us</h3>
+                <div class="contact-details">
+                    <div class="contact-item">
+                        <i class="fas fa-phone"></i>
+                        <span>07081967633, 07038921251</span>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-envelope"></i>
+                        <span>kipatcitycareservices@gmail.com</span>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fab fa-twitter"></i>
+                        <span>@Kipatcitycare002</span>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fab fa-facebook"></i>
+                        <span>Kipat Citycare</span>
+                    </div>
+                </div>
+                
+                <div class="hours">
+                    <h4>Service Hours</h4>
+                    <div class="contact-item">
+                        <i class="fas fa-clock"></i>
+                        <span>Mon - Fri: 8am - 6pm</span>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-clock"></i>
+                        <span>Saturday: 9am - 4pm</span>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-clock"></i>
+                        <span>Sunday: By appointment only</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>&copy; 2024 KIPAT Citycare Services. All rights reserved.</p>
+        <p>Transforming Spaces, Ensuring Comfort</p>
+    </footer>
+
+    <script>
+        // Mobile menu functionality
+        const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
+        const navLinks = document.querySelector('.nav-links');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
+
+        // Service selection
+        function selectService(service) {
+            const serviceNames = {
+                cleaning: 'Cleaning Services',
+                decoration: 'Interior Decorations',
+                fumigation: 'Fumigation Services',
+                staff: 'Domestic Staff'
+            };
+            
+            document.getElementById('service').value = service;
+            document.getElementById('quote').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Form submission
+        document.getElementById('quoteForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const formData = {
+                firstName: document.getElementById('firstName').value,
+                lastName: document.getElementById('lastName').value,
+                email: document.getElementById('email').value,
+                service: document.getElementById('service').value,
+                message: document.getElementById('message').value
+            };
+
+            // Here you would typically send the data to a server
+            alert(`Thank you ${formData.firstName}! Your quote request for ${formData.service} has been received. We'll contact you soon at ${formData.email}.`);
+            
+            // Reset form
+            this.reset();
+        });
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                    
+                    // Close mobile menu if open
+                    navLinks.classList.remove('active');
+                }
+            });
+        });
+
+        // Feature hover effects
+        document.addEventListener('DOMContentLoaded', function() {
+            const features = document.querySelectorAll('.feature');
+            
+            features.forEach(feature => {
+                feature.addEventListener('mouseenter', function() {
+                    this.style.transform = 'translateY(-10px) scale(1.03)';
+                });
+                
+                feature.addEventListener('mouseleave', function() {
+                    this.style.transform = 'translateY(0) scale(1)';
+                });
+            });
+        });
+    </script>
+</body>
+</html>
